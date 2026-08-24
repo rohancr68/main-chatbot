@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Static fallback values (clientA) so there's no flash of unstyled
+       content before ThemeProvider's layout effect runs. ThemeProvider
+       overwrites every one of these based on the active client config —
+       never edit these to "theme" the app, edit a client config instead. */
+    --color-primary: 255 106 19;
+    --color-primary-50: 255 248 243;
+    --color-primary-100: 255 240 231;
+    --color-primary-200: 255 222 203;
+    --color-primary-300: 255 201 170;
+    --color-primary-400: 255 157 99;
+    --color-primary-500: 255 106 19;
+    --color-primary-600: 219 91 16;
+    --color-primary-700: 184 76 14;
+    --color-primary-800: 143 59 11;
+    --color-primary-900: 102 42 8;
+
+    --color-secondary: 30 54 64;
+    --color-secondary-50: 244 245 245;
+    --color-secondary-100: 233 235 236;
+    --color-secondary-200: 206 211 213;
+    --color-secondary-300: 174 183 186;
+    --color-secondary-400: 107 122 129;
+    --color-secondary-500: 30 54 64;
+    --color-secondary-600: 26 46 55;
+    --color-secondary-700: 22 39 46;
+    --color-secondary-800: 17 30 36;
+    --color-secondary-900: 12 22 26;
+
+    --color-background: 242 241 236;
+    --color-surface: 255 255 255;
+    --color-text: 32 38 42;
+    --color-surface-muted: 244 244 244;
+    --color-text-muted: 112 115 116;
+    --color-text-faint: 154 156 155;
+    --color-border: 213 213 209;
+
+    --color-success-100: 236 244 240;
+    --color-success-400: 128 181 155;
+    --color-success-600: 53 123 89;
+
+    --radius-base: 8px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+
+    --font-display: '"Barlow Condensed"', ui-sans-serif, system-ui, sans-serif;
+    --font-body: '"Work Sans"', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: '"IBM Plex Mono"', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-text font-body antialiased;
+  }
+  ::selection {
+    @apply bg-primary-100 text-secondary-900;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--color-secondary-200)) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--color-secondary-200));
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-primary-500));
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
